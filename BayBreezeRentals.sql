@@ -22,7 +22,7 @@ CREATE TABLE Locations (
     locaAddress VARCHAR(100) NOT NULL,
     locaPhone VARCHAR(10) NOT NULL,
     totalCustomers INT NOT NULL DEFAULT 0,
-    PRIMARY KEY (locationID)
+		PRIMARY KEY (locationID)
 );
 
 insert  into `Locations`(`locationID`, `locaName`, `locaAddress`, `locaPhone`, `totalCustomers`) VALUES
@@ -34,10 +34,10 @@ CREATE TABLE Customers (
     cusFirstName VARCHAR(30) NOT NULL,
     cusLastName VARCHAR(30) NOT NULL,
     cusPhone VARCHAR(10) NOT NULL,
-    cusEmail VARCHAR(60),
+    cusEmail VARCHAR(60) UNIQUE,
     cusWaiver DATE NOT NULL,
     totalRented INT NOT NULL DEFAULT 0,
-    PRIMARY KEY (customerID)
+		PRIMARY KEY (customerID)
 );
 
 insert  into `Customers`(`customerID`, `cusFirstName`, `cusLastName`, `cusPhone`, `cusEmail`, `cusWaiver`, `totalRented`) VALUES
@@ -52,8 +52,8 @@ CREATE TABLE Employees (
     empEmail VARCHAR(60) NOT NULL,
     empPhone VARCHAR(10) NOT NULL,
     empHireDate DATE NOT NULL,
-    PRIMARY KEY (employeeID),
-    FOREIGN KEY (locationID) REFERENCES Locations(locationID)
+		PRIMARY KEY (employeeID),
+		FOREIGN KEY (locationID) REFERENCES Locations(locationID)
 );
 
 insert  into `Employees`(`employeeID`, `locationID`, `empFirstName`, `empLastName`, `empEmail`, `empPhone`, `empHireDate`) VALUES
@@ -64,7 +64,7 @@ CREATE TABLE EquipmentModel (
     equipModel VARCHAR(30) NOT NULL,
     equipCategories VARCHAR(20) NOT NULL,
     equipHourlyRate DECIMAL(5, 2) NOT NULL,
-    PRIMARY KEY (equipModelID)
+		PRIMARY KEY (equipModelID)
 );
 
 insert  into `EquipmentModel`(`equipModelID`, `equipModel`, `equipCategories`, `equipHourlyRate`) VALUES
@@ -77,9 +77,9 @@ CREATE TABLE Equipment (
     equipModelID INT NOT NULL,
     equipBuyDate DATE NOT NULL,
     totalEarned DECIMAL(10, 2) NOT NULL DEFAULT 0,
-    PRIMARY KEY (equipmentID),
-    FOREIGN KEY (locationID) REFERENCES Locations(locationID),
-    FOREIGN KEY (equipModelID) REFERENCES EquipmentModel(equipModelID)
+		PRIMARY KEY (equipmentID),
+		FOREIGN KEY (locationID) REFERENCES Locations(locationID),
+		FOREIGN KEY (equipModelID) REFERENCES EquipmentModel(equipModelID)
 );
 
 insert  into `Equipment`(`equipmentID`, `locationID`, `equipModelID`, `equipBuyDate`, `totalEarned`) VALUES
@@ -92,10 +92,10 @@ CREATE TABLE Rentals (
     employeeID INT,
     customerID INT NOT NULL,
     rentTime DATETIME NOT NULL,
-    PRIMARY KEY (rentalID),
-    FOREIGN KEY (locationID) REFERENCES Locations(locationID),
-    FOREIGN KEY (employeeID) REFERENCES Employees(employeeID),
-    FOREIGN KEY (customerID) REFERENCES Customers(customerID)
+		PRIMARY KEY (rentalID),
+		FOREIGN KEY (locationID) REFERENCES Locations(locationID),
+		FOREIGN KEY (employeeID) REFERENCES Employees(employeeID),
+		FOREIGN KEY (customerID) REFERENCES Customers(customerID)
 );
 
 insert  into `Rentals`(`rentalID`, `locationID`, `employeeID`, `customerID`, `rentTime`) VALUES
@@ -110,9 +110,9 @@ CREATE TABLE Maintenance (
     maintDescription VARCHAR(100) NOT NULL,
     maintCost DECIMAL(6, 2),
     totalCost DECIMAL(10, 2) NOT NULL DEFAULT 0,
-    PRIMARY KEY (maintenanceID),
-    FOREIGN KEY (employeeID) REFERENCES Employees(employeeID),
-    FOREIGN KEY (equipmentID) REFERENCES Equipment(equipmentID)
+		PRIMARY KEY (maintenanceID),
+		FOREIGN KEY (employeeID) REFERENCES Employees(employeeID),
+		FOREIGN KEY (equipmentID) REFERENCES Equipment(equipmentID)
 );
 
 insert  into `Maintenance`(`maintenanceID`, `employeeID`, `equipmentID`, `maintDate`, `maintDescription`, `maintCost`, `totalCost`) VALUES
@@ -125,9 +125,9 @@ CREATE TABLE RentedItem (
     dateDue DATE NOT NULL,
     damageFee DECIMAL(6, 2) NOT NULL DEFAULT 0,
     overdue INT,
-    PRIMARY KEY (equipmentID, rentalID),
-    FOREIGN KEY (equipmentID) REFERENCES Equipment(equipmentID),
-    FOREIGN KEY (rentalID) REFERENCES Rentals(rentalID)
+		PRIMARY KEY (equipmentID, rentalID),
+		FOREIGN KEY (equipmentID) REFERENCES Equipment(equipmentID),
+		FOREIGN KEY (rentalID) REFERENCES Rentals(rentalID)
 );
 
 insert  into `RentedItem`(`equipmentID`, `rentalID`, `dateDue`, `damageFee`, `overdue`) VALUES
