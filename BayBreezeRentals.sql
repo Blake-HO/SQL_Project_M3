@@ -2,6 +2,17 @@
 -- By: Brett Kay, Blake Heath-Odonnell, Adam Adegoke
 -- December 7th 2026
 
+-- Owner's Questions
+-- 1. At least one rental still out (or "What's overdue right now?" returns nothing and proves nothing).
+-- 2. At least one genuine repeat customer.
+-- 3. At least one piece of equipment whose maintenance costs have outrun its rental earnings.
+-- 4. Rentals spread across several months and locations, so "busiest by month" has a real winner.
+-- 5. At least one rental with multiple pieces of equipment on it — your bridge table should have something to bridge.
+-- Team Questions
+-- 6. At least one piece of equipment that has never been rented.
+-- 7. 
+-- 8. 
+
 DROP DATABASE IF EXISTS BrettBlakeAdam;
 CREATE DATABASE BrettBlakeAdam;
 USE BrettBlakeAdam;
@@ -133,5 +144,28 @@ CREATE TABLE RentedItem (
 insert  into `RentedItem`(`equipmentID`, `rentalID`, `dateDue`, `damageFee`, `overdue`) VALUES
 (301, 401, '2026-08-03', 0.00, 0),
 
+-- Count: 8 locations
+SELECT COUNT(*) FROM Locations;
+
+-- Count: 8 customers
+SELECT COUNT(*) FROM Customers;
+
+-- Count: 8 employees
+SELECT COUNT(*) FROM Employees;
+
+-- Count: 8 equipment models
+SELECT COUNT(*) FROM EquipmentModel;
+
+-- Count: 8 pieces of equipment
+SELECT COUNT(*) FROM Equipment;
+
+-- Count: 8 rentals
+SELECT COUNT(*) FROM Rentals;
+
+-- Count: 8 maintenance records
+SELECT COUNT(*) FROM Maintenance;
+
+-- Count: 8 rented items
+SELECT COUNT(*) FROM RentedItem;
 
 COMMIT;
