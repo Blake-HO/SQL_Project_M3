@@ -1,5 +1,5 @@
 -- M3 Script 
--- By: Brett Kay, Blake Heath-Odonnell, Adam Adegoke
+-- By: Brett Kay, Blake Heath-O'Donnell, Adam Adegoke
 -- December 7th 2026
 
 -- Owner's Questions
@@ -12,6 +12,7 @@
 -- 6. At least one piece of equipment that has never been rented.
 -- 7. Which employee handles the most rentals?
 -- 8. Which equipment hasn't been serviced at all or in over a year?
+-- 9. For a rented item that's overdue, is that charged by the hour or day? and whats the rate?
 
 DROP DATABASE IF EXISTS BrettBlakeAdam;
 CREATE DATABASE BrettBlakeAdam;
