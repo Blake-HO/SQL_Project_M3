@@ -40,12 +40,12 @@ CREATE TABLE Locations (
 insert  into `Locations`(`locationID`, `locaName`, `locaAddress`, `locaPhone`, `totalCustomers`) VALUES
 (1, 'Bay Breeze Los Angeles', '1247 Maple Ave, Los Angeles, CA', '2137472148', 25),
 (2, 'Bay Breeze San Diego', '245 Ocean Blvd, San Diego, CA', '2137472148', 26),
-(3, 'Bay Breeze Miami', '810 Collins Ave, Miami, FL', '2137472147', 32);
+(3, 'Bay Breeze Miami', '810 Collins Ave, Miami, FL', '2137472147', 32),
 (4, 'Bay Breeze Honolulu', '250 Waikiki Beach, Honolulu, HI', '8085552151', 0),
 (5, 'Bay Breeze Austin', '316 Cedar Ridge Dr, Austin, TX', '5127392851', 0),
 (6, 'Bay Breeze Boston', '700 Harbor Point St, Boston, MA', '6174829361', 0),
 (7, 'Bay Breeze Milwaukee', '827 Ironwood St, Milwaukee, WI', '4146283957', 0),
-(8, 'Bay Breeze Pittsburgh', '2 Steel Mill Ave, Pittsburgh, PA', '4128395716', 0),
+(8, 'Bay Breeze Pittsburgh', '2 Steel Mill Ave, Pittsburgh, PA', '4128395716', 0);
 
 
 
