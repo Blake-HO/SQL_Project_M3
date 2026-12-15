@@ -2,7 +2,7 @@
 -- By Blake Heath-O'Donnell, Brett Kay, Adam Adegoke
 
 -- Q.1
-SELECT em.equipModel AS "Equipment Name", e.totalEarned AS "Total Earnings"
+SELECT em.equipModel AS "Equipment Name", equipCategories, e.totalEarned AS "Total Earnings"
 FROM equipment e INNER JOIN equipmentmodel em ON (e.equipModelID = em.equipModelID)
 WHERE (SELECT MAX(totalEarned)
 		FROM equipment)
@@ -28,7 +28,7 @@ ORDER BY COUNT(rentalID) DESC;
 -- 
 
 -- Q.5
-SELECT equipmentID, totalEarned, SUM(m.totalCost)
+SELECT equipmentID, totalEarned, SUM(m.totalCost) AS "Total Cost"
 FROM equipment e INNER JOIN maintenance m USING(equipmentID)
 GROUP BY equipmentID
 HAVING totalEarned < SUM(m.totalCost);
