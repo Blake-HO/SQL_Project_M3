@@ -20,12 +20,12 @@ FROM renteditem
 ORDER BY overdue DESC;
 
 -- Q.4
-SELECT locationID, locaName AS "Location Name", COUNT(r.rentalID) AS "Total Visits", MONTH(r.rentTime)
-FROM locations l INNER JOIN rentals r USING(locationID)
-GROUP BY rentalID
-HAVING COUNT(rentTime)
-ORDER BY MONTH(r.rentTime);
-
+SELECT l.locationID, l.locaName AS "Location Name", COUNT(rentalID) AS "Total Visits", MONTHNAME(rentTime) AS "Month"
+FROM rentals r INNER JOIN locations l USING(locationID)
+GROUP BY MONTHNAME(rentTime), locationID
+HAVING COUNT(MONTH(rentTime)) > 1
+ORDER BY COUNT(rentalID) DESC;
+-- 
 
 -- Q.5
 SELECT equipmentID, totalEarned, SUM(m.totalCost)
