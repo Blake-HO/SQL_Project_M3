@@ -4,20 +4,18 @@
 -- Q.1
 SELECT em.equipModel AS "Equipment Name", equipCategories, e.totalEarned AS "Total Earnings"
 FROM equipment e INNER JOIN equipmentmodel em ON (e.equipModelID = em.equipModelID)
-WHERE (SELECT MAX(totalEarned)
-		FROM equipment)
 ORDER BY totalEarned DESC;
 
 -- Q.2
-SELECT customerID, cusFirstName AS "First Name", cusLastName AS "Last Name", COUNT(customerID) AS "Number of Visits"
-FROM rentals INNER JOIN customers c USING(customerID)
+SELECT customerID, cusFirstName AS "First Name", cusLastName AS "Last Name", COUNT(r.customerID) AS "Number of Visits"
+FROM rentals r INNER JOIN customers c USING(customerID)
 GROUP BY customerID
 HAVING COUNT(customerID) > 1;
 
 -- Q.3
-SELECT equipmentID, rentalID, overdue
+SELECT equipmentID, rentalID, dateDue AS "Due Date", returnTime AS "Time of Return"
 FROM renteditem
-ORDER BY overdue DESC;
+WHERE dateDue < returnTime;
 
 -- Q.4
 SELECT l.locationID, l.locaName AS "Location Name", COUNT(rentalID) AS "Total Visits", MONTHNAME(rentTime) AS "Month"
@@ -42,11 +40,10 @@ WHERE totalEarned = 0;
 SELECT employeeID, empFirstName, empLastName, COUNT(m.employeeID) AS "Total maintenance done"
 FROM employees INNER JOIN maintenance m USING(employeeID)
 GROUP BY employeeID
-HAVING COUNT(m.employeeID)
 ORDER BY COUNT(m.employeeID) DESC;
 
 -- Q.8
 SELECT equipmentID, em.equipModel, m.totalCost
 FROM equipment e INNER JOIN equipmentmodel em USING(equipModelID)
-INNER JOIN maintenance m USING(equipmentID)
-WHERE totalCost = 0;
+LEFT JOIN maintenance m USING(equipmentID)
+WHERE totalCost IS NULL;
